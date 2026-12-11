@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paws & Purpose Rescue | Davao City</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --cream: #fbf7f1;
+        --white: #ffffff;
+        --ink: #1c1a17;
+        --muted: #6e6660;
+        --green: #2f4a3c;
+        --terracotta: #c4552b;
+        --border: rgba(28, 26, 23, 0.12);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+        font-weight: 500;
+        line-height: 1.1;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      img {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .container {
+        width: min(1160px, 90%);
+        margin: auto;
+      }
+
+      .section {
+        padding: 100px 0;
+      }
+
+      .label {
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        font-size: clamp(38px, 5vw, 62px);
+        margin: 18px 0;
+      }
+
+      .section-intro {
+        color: var(--muted);
+        max-width: 580px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 14px 23px;
+        border: 1px solid var(--green);
+        background: var(--green);
+        color: white;
+        border-radius: 3px;
+        transition: 0.3s;
+        font-size: 14px;
+      }
+
+      .btn:hover {
+        background: transparent;
+        color: var(--green);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--green);
+      }
+
+      .btn-outline:hover {
+        background: var(--green);
+        color: white;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .navbar {
+        min-height: 86px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+
+      .logo-mark {
+        width: 48px;
+        height: 48px;
+        background: var(--green);
+        color: white;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: "Playfair Display", serif;
+        font-size: 30px;
+      }
+
+      .logo-name {
+        font-size: 19px;
+        font-weight: 700;
+      }
+
+      .logo-sub {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        font-size: 13px;
+      }
+
+      .nav-links a:hover {
+        color: var(--terracotta);
+      }
+
+      .menu-btn {
+        display: none;
+        background: none;
+        border: 1px solid var(--border);
+        padding: 10px 14px;
+        font-size: 23px;
+      }
+
+      .hero {
+        padding: 70px 0 90px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 55px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 6vw, 78px);
+        margin: 25px 0;
+      }
+
+      .hero h1 span {
+        color: var(--terracotta);
+      }
+
+      .hero-description {
+        color: var(--muted);
+        font-size: 17px;
+        max-width: 470px;
+        margin-bottom: 30px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .hero-image {
+        height: 530px;
+        position: relative;
+      }
+
+      .hero-image img {
+        height: 100%;
+        border-radius: 3px;
+      }
+
+      .hero-badge {
+        position: absolute;
+        bottom: 25px;
+        left: -25px;
+        background: var(--cream);
+        padding: 20px;
+        max-width: 190px;
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+      }
+
+      .impact {
+        background: var(--green);
+        color: white;
+        padding: 45px 0;
+      }
+
+      .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        text-align: center;
+      }
+
+      .impact-number {
+        font-family: "Playfair Display", serif;
+        font-size: 48px;
+      }
+
+      .impact-label {
+        color: #d7ded8;
+        font-size: 13px;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      .about-text {
+        color: var(--muted);
+        margin: 20px 0;
+      }
+
+      .mission-vision {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 35px;
+      }
+
+      .value-card {
+        padding: 35px;
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .mission-card {
+        background: var(--green);
+        color: white;
+      }
+
+      .vision-card {
+        background: #ede6d9;
+        color: var(--ink);
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "DM Mono", monospace;
+        letter-spacing: 2px;
+        font-size: 12px;
+      }
+
+      .section-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        font-family: "DM Sans", sans-serif;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      .mission-icon {
+        background: #a5c6a8;
+        color: var(--green);
+      }
+
+      .vision-icon {
+        background: var(--green);
+        color: white;
+      }
+
+      .value-card h3 {
+        font-size: 34px;
+      }
+
+      .animals-section {
+        background: #f1ebe2;
+      }
+
+      .animals-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        margin-bottom: 35px;
+      }
+
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 10px 20px;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 30px;
+      }
+
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: var(--green);
+        color: white;
+      }
+
+      .animal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .animal-card {
+        background: var(--cream);
+        overflow: hidden;
+      }
+
+      .animal-photo {
+        height: 290px;
+        position: relative;
+      }
+
+      .animal-photo img {
+        height: 100%;
+      }
+
+      .animal-type {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--cream);
+        padding: 7px 12px;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+      }
+
+      .favorite {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: var(--cream);
+        color: var(--ink);
+        font-size: 20px;
+      }
+
+      .favorite.liked {
+        background: var(--terracotta);
+        color: white;
+      }
+
+      .animal-info {
+        padding: 23px;
+      }
+
+      .animal-info h3 {
+        font-size: 30px;
+        margin-bottom: 5px;
+      }
+
+      .animal-meta {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .animal-info p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 18px;
+      }
+
+      .animal-link {
+        color: var(--terracotta);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .programme-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 40px;
+      }
+
+      .programme-card {
+        border: 1px solid var(--border);
+        padding: 30px;
+        min-height: 220px;
+        transition: 0.3s;
+      }
+
+      .programme-card:hover {
+        background: var(--green);
+        color: white;
+        transform: translateY(-5px);
+      }
+
+      .programme-number {
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        color: var(--terracotta);
+      }
+
+      .programme-card h3 {
+        font-size: 30px;
+        margin: 35px 0 12px;
+      }
+
+      .programme-card p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .programme-card:hover p {
+        color: #d7ded8;
+      }
+
+      .events-section {
+        background: #f1ebe2;
+      }
+
+      .events-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .event-card {
+        background: var(--cream);
+        padding: 30px;
+        border: 1px solid var(--border);
+      }
+
+      .event-date {
+        font-family: "DM Mono", monospace;
+        color: var(--terracotta);
+        font-size: 13px;
+      }
+
+      .event-card h3 {
+        font-size: 27px;
+        margin: 20px 0 12px;
+      }
+
+      .event-card p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .event-btn {
+        margin-top: 20px;
+        border: none;
+        background: var(--green);
+        color: white;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 20px;
+      }
+
+      .event-extra {
+        display: none;
+        margin-top: 15px;
+        color: var(--green);
+        font-size: 13px;
+      }
+
+      .event-extra.show {
+        display: block;
+      }
+
+      .volunteer {
+        background: var(--green);
+        color: white;
+      }
+
+      .volunteer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 65px;
+        align-items: start;
+      }
+
+      .volunteer .label {
+        color: #d7ded8;
+      }
+
+      .volunteer-description {
+        color: #d7ded8;
+        margin: 20px 0;
+      }
+
+      .testimonial {
+        border-left: 3px solid #c9a78a;
+        padding: 15px 20px;
+        margin-top: 35px;
+        font-family: "Playfair Display", serif;
+        font-size: 23px;
+      }
+
+      .volunteer-form {
+        background: var(--cream);
+        color: var(--ink);
+        padding: 35px;
+      }
+
+      .volunteer-form label {
+        display: block;
+        font-size: 13px;
+        margin: 15px 0 6px;
+      }
+
+      .volunteer-form input,
+      .volunteer-form select,
+      .volunteer-form textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid var(--border);
+        background: white;
+        font: inherit;
+      }
+
+      .volunteer-form textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .volunteer-form button {
+        margin-top: 20px;
+        width: 100%;
+      }
+
+      .success-message {
+        display: none;
+        color: var(--green);
+        margin-top: 15px;
+        font-weight: 700;
+      }
+
+      footer {
+        background: #211f1b;
+        color: white;
+        padding: 65px 0 25px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 35px;
+        margin-bottom: 50px;
+      }
+
+      footer p,
+      footer a {
+        color: #c4bdb5;
+        font-size: 13px;
+      }
+
+      footer h3 {
+        font-size: 23px;
+        margin-bottom: 15px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid #514d47;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(25px);
+        transition: 0.7s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 850px) {
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 86px;
+          left: 0;
+          width: 100%;
+          padding: 25px;
+          background: var(--cream);
+          flex-direction: column;
+          align-items: flex-start;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .menu-btn {
+          display: block;
+        }
+
+        .hero-grid,
+        .about-grid,
+        .volunteer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-image {
+          height: 400px;
+        }
+
+        .animal-grid,
+        .programme-grid,
+        .events-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .section {
+          padding: 70px 0;
+        }
+
+        .hero {
+          padding-top: 45px;
+        }
+
+        .hero-image {
+          height: 330px;
+        }
+
+        .hero-badge {
+          left: 10px;
+        }
+
+        .mission-vision,
+        .animal-grid,
+        .programme-grid,
+        .events-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .animals-header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .impact-number {
+          font-size: 38px;
+        }
+
+        .volunteer-form {
+          padding: 22px;
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container navbar">
+        <a href="#top" class="logo">
+          <div class="logo-mark">p</div>
+          <div>
+            <div class="logo-name">paws & purpose</div>
+            <div class="logo-sub">RESCUE · DAVAO CITY</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#about">Our story</a>
+          <a href="#animals">Adopt</a>
+          <a href="#programmes">What we do</a>
+          <a href="#events">Events</a>
+          <a href="#volunteer">Get involved</a>
+          <a href="#animals" class="btn">Find a friend →</a>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <div class="label">DAVAO CITY · EST. 2019</div>
+
+            <h1>Every animal deserves <span>one more chance.</span></h1>
+
+            <p class="hero-description">
+              We rescue, protect, and find loving homes for animals who deserve
+              a safer and happier life.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#animals" class="btn">Meet the animals →</a>
+              <a href="#about" class="btn btn-outline">Our story</a>
+            </div>
+          </div>
+
+          <div class="hero-image reveal">
+            <img
+              src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=1000"
+              alt="A friendly golden dog sitting outdoors"
+            />
+
+            <div class="hero-badge">One safe place to start.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="impact" id="impact">
+        <div class="container impact-grid">
+          <div>
+            <div class="impact-number" data-target="412">0</div>
+            <div class="impact-label">Animals rescued</div>
+          </div>
+
+          <div>
+            <div class="impact-number" data-target="286">0</div>
+            <div class="impact-label">Adoptions completed</div>
+          </div>
+
+          <div>
+            <div class="impact-number" data-target="34">0</div>
+            <div class="impact-label">Active foster homes</div>
+          </div>
+
+          <div>
+            <div class="impact-number" data-target="67">0</div>
+            <div class="impact-label">Community volunteers</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div class="reveal">
+            <div class="label">ABOUT US</div>
+            <h2 class="section-title">Small beginnings. A wider circle.</h2>
+
+            <p class="about-text">
+              Paws & Purpose Rescue is a non-profit animal rescue organization
+              based in Davao City. Since 2019, we have worked to give abandoned
+              and neglected animals a chance to feel safe, cared for, and loved.
+            </p>
+
+            <p class="about-text">
+              We believe that every animal deserves kindness. Through rescue,
+              foster care, adoption, and community support, we hope to build a
+              kinder place for every animal.
+            </p>
+
+            <a href="#volunteer" class="btn">Join our circle →</a>
+          </div>
+
+          <div class="mission-vision reveal">
+            <div class="value-card mission-card">
+              <div class="section-heading">
+                <span>01 / OUR MISSION</span>
+                <span class="section-icon mission-icon">✳</span>
+              </div>
+
+              <h3>Make safety possible.</h3>
+            </div>
+
+            <div class="value-card vision-card">
+              <div class="section-heading">
+                <span>02 / OUR VISION</span>
+                <span class="section-icon vision-icon">↗</span>
+              </div>
+
+              <h3>A kinder city for every kind.</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section animals-section" id="animals">
+        <div class="container">
+          <div class="animals-header reveal">
+            <div>
+              <div class="label">FIND YOUR MATCH</div>
+              <h2 class="section-title">Good friends are waiting here.</h2>
+              <p class="section-intro">
+                Meet some of the animals who are ready to find a loving and
+                responsible home.
+              </p>
+            </div>
+
+            <div class="filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="dog">Dogs</button>
+              <button class="filter-btn" data-filter="cat">Cats</button>
+            </div>
+          </div>
+
+          <div class="animal-grid">
+            <article class="animal-card reveal" data-type="dog">
+              <div class="animal-photo">
+                <img src="Bruno.jpg" alt="Bruno, a friendly golden brown dog" />
+                <span class="animal-type">DOG</span>
+                <button class="favorite" aria-label="Add Bruno to favorites">
+                  ♡
+                </button>
+              </div>
+              <div class="animal-info">
+                <h3>Bruno</h3>
+                <div class="animal-meta">1 YEAR · MALE</div>
+                <p>
+                  Friendly and playful. Bruno loves outdoor walks and meeting
+                  people.
+                </p>
+                <a
+                  class="animal-link"
+                  href="mailto:hello@pawsandpurpose.org?subject=Asking%20about%20Bruno"
+                  >Ask about Bruno →</a
+                >
+              </div>
+            </article>
+
+            <article class="animal-card reveal" data-type="cat">
+              <div class="animal-photo">
+                <img
+                  src="aster.jpg.jpg"
+                  alt="Aster, a cute cat resting comfortably"
+                />
+                <span class="animal-type">CAT</span>
+                <button class="favorite" aria-label="Add Aster to favorites">
+                  ♡
+                </button>
+              </div>
+              <div class="animal-info">
+                <h3>Aster</h3>
+                <div class="animal-meta">2 YEARS · FEMALE</div>
+                <p>
+                  A gentle cat who enjoys quiet spaces and a little attention.
+                </p>
+                <a
+                  class="animal-link"
+                  href="mailto:hello@pawsandpurpose.org?subject=Asking%20about%20Aster"
+                  >Ask about Aster →</a
+                >
+              </div>
+            </article>
+
+            <article class="animal-card reveal" data-type="dog">
+              <div class="animal-photo">
+                <img
+                  src="whitey.jpg.jpg"
+                  alt="whitey, a happy dog looking at the camera"
+                />
+                <span class="animal-type">DOG</span>
+                <button class="favorite" aria-label="Add whitey to favorites">
+                  ♡
+                </button>
+              </div>
+              <div class="animal-info">
+                <h3>whitey</h3>
+                <div class="animal-meta">1 YEAR · MALE</div>
+                <p>
+                  Curious and energetic. whitey is always ready for a new
+                  adventure.
+                </p>
+                <a
+                  class="animal-link"
+                  href="mailto:hello@pawsandpurpose.org?subject=Asking%20about%20whitey"
+                  >Ask about whitey →</a
+                >
+              </div>
+            </article>
+
+            <article class="animal-card reveal" data-type="cat">
+              <div class="animal-photo">
+                <img
+                  src="bujingjing.jpg.jpg"
+                  alt="bujingjing, a lovely cat sitting indoors"
+                />
+                <span class="animal-type">CAT</span>
+                <button
+                  class="favorite"
+                  aria-label="Add bujingjing to favorites"
+                >
+                  ♡
+                </button>
+              </div>
+              <div class="animal-info">
+                <h3>bujingjing</h3>
+                <div class="animal-meta">2 YEARS · FEMALE</div>
+                <p>
+                  Calm and affectionate. bujingjing enjoys a comfortable place
+                  to rest.
+                </p>
+                <a
+                  class="animal-link"
+                  href="mailto:hello@pawsandpurpose.org?subject=Asking%20about%20bujingjing"
+                  >Ask about bujingjing →</a
+                >
+              </div>
+            </article>
+
+            <article class="animal-card reveal" data-type="dog">
+              <div class="animal-photo">
+                <img
+                  src="kiki.jpg.jpg"
+                  alt="kiki, a sweet dog sitting outside"
+                />
+                <span class="animal-type">DOG</span>
+                <button class="favorite" aria-label="Add kiki to favorites">
+                  ♡
+                </button>
+              </div>
+              <div class="animal-info">
+                <h3>kiki</h3>
+                <div class="animal-meta">3 YEARS · FEMALE</div>
+                <p>
+                  A sweet companion who loves attention and spending time with
+                  people.
+                </p>
+                <a
+                  class="animal-link"
+                  href="mailto:hello@pawsandpurpose.org?subject=Asking%20about%20kiki"
+                  >Ask about kiki →</a
+                >
+              </div>
+            </article>
+
+            <article class="animal-card reveal" data-type="cat">
+              <div class="animal-photo">
+                <img
+                  src="mikey.jpg.jpg"
+                  alt="Mikey, a playful cat looking toward the camera"
+                />
+                <span class="animal-type">CAT</span>
+                <button class="favorite" aria-label="Add Mikey to favorites">
+                  ♡
+                </button>
+              </div>
+              <div class="animal-info">
+                <h3>Mikey</h3>
+                <div class="animal-meta">2 YEARS · MALE</div>
+                <p>
+                  Playful and sweet. Mikey would love a home where he can feel
+                  safe.
+                </p>
+                <a
+                  class="animal-link"
+                  href="mailto:hello@pawsandpurpose.org?subject=Asking%20about%20Mikey"
+                  >Ask about Mikey →</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="programmes">
+        <div class="container">
+          <div class="label">WHAT WE DO</div>
+          <h2 class="section-title">Care that creates change.</h2>
+          <p class="section-intro">
+            Every small act of care helps us make a difference in the lives of
+            animals in our community.
+          </p>
+
+          <div class="programme-grid">
+            <div class="programme-card reveal">
+              <span class="programme-number">01 / RESCUE ↗</span>
+              <h3>Rescue</h3>
+              <p>Helping animals who need safety, care, and protection.</p>
+            </div>
+
+            <div class="programme-card reveal">
+              <span class="programme-number">02 / FOSTER ↗</span>
+              <h3>Foster</h3>
+              <p>Providing temporary homes while animals wait for adoption.</p>
+            </div>
+
+            <div class="programme-card reveal">
+              <span class="programme-number">03 / REHOME ↗</span>
+              <h3>Rehome</h3>
+              <p>Connecting animals with responsible and loving families.</p>
+            </div>
+
+            <div class="programme-card reveal">
+              <span class="programme-number">04 / CLINIC ↗</span>
+              <h3>Clinic</h3>
+              <p>Supporting animal health through basic care and treatment.</p>
+            </div>
+
+            <div class="programme-card reveal">
+              <span class="programme-number">05 / EDUCATION ↗</span>
+              <h3>Education</h3>
+              <p>Teaching the community about responsible animal care.</p>
+            </div>
+
+            <div class="programme-card reveal">
+              <span class="programme-number">06 / VOLUNTEER ↗</span>
+              <h3>Volunteer</h3>
+              <p>Giving people a chance to share their time and skills.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section events-section" id="events">
+        <div class="container">
+          <div class="label">COME BE PART OF IT</div>
+          <h2 class="section-title">Good things happen together.</h2>
+
+          <div class="events-grid">
+            <div class="event-card reveal">
+              <div class="event-date">18 MAY · OPEN SHELTER</div>
+              <h3>Open Shelter Saturday</h3>
+              <p>Visit our shelter and meet the animals waiting for a home.</p>
+              <p><strong>Location:</strong> Paws & Purpose Shelter</p>
+              <button class="event-btn" aria-label="More event information">
+                ↗
+              </button>
+              <div class="event-extra">
+                Come visit, learn about our rescue work, and meet our animals!
+              </div>
+            </div>
+
+            <div class="event-card reveal">
+              <div class="event-date">01 JUN · COMMUNITY WALK</div>
+              <h3>Walk for Second Chances</h3>
+              <p>A community walk to support animal rescue and awareness.</p>
+              <p><strong>Location:</strong> People's Park, Davao City</p>
+              <button class="event-btn" aria-label="More event information">
+                ↗
+              </button>
+              <div class="event-extra">
+                Bring your family and take part in a day of community support!
+              </div>
+            </div>
+
+            <div class="event-card reveal">
+              <div class="event-date">15 JUN · WORKSHOP</div>
+              <h3>Foster Family Workshop</h3>
+              <p>Learn the basics of becoming a responsible foster family.</p>
+              <p><strong>Location:</strong> Online · 6:00 PM</p>
+              <button class="event-btn" aria-label="More event information">
+                ↗
+              </button>
+              <div class="event-extra">
+                Join our online workshop and learn how foster care helps
+                animals.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section volunteer" id="volunteer">
+        <div class="container volunteer-grid">
+          <div class="reveal">
+            <div class="label">GET INVOLVED</div>
+            <h2 class="section-title">Bring what you can. It all matters.</h2>
+
+            <p class="volunteer-description">
+              You do not need to do everything to make a difference. Your time,
+              care, and support can help give animals another chance.
+            </p>
+
+            <div class="testimonial">
+              “I thought I was giving Luna a home. I did not realise how much
+              she would give back to mine.”
+            </div>
+          </div>
+
+          <form class="volunteer-form reveal" id="volunteerForm">
+            <h3>Send us a hello.</h3>
+
+            <label for="name">Your name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your name"
+              required
+            />
+
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+
+            <label for="interest">I am interested in</label>
+            <select id="interest" required>
+              <option value="">Choose one</option>
+              <option>Fostering an animal</option>
+              <option>Volunteering my time</option>
+              <option>Adopting a pet</option>
+              <option>Supporting an event</option>
+            </select>
+
+            <label for="message">A little more about you</label>
+            <textarea
+              id="message"
+              placeholder="Tell us something..."
+            ></textarea>
+
+            <button type="submit" class="btn">Send my hello →</button>
+
+            <p class="success-message" id="successMessage">
+              Thank you. We will be in touch soon.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>paws & purpose rescue</h3>
+            <p>Every animal deserves one more chance.</p>
+            <br />
+            <p>Davao City, Philippines</p>
+          </div>
+
+          <div>
+            <h3>Contact</h3>
+            <div class="footer-links">
+              <a href="mailto:hello@pawsandpurpose.org">
+                hello@pawsandpurpose.org
+              </a>
+              <a href="tel:0820000000">(082) 000-0000</a>
+              <p>Tuesday–Sunday</p>
+              <p>9:00 AM–5:00 PM</p>
+            </div>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+            <div class="footer-links">
+              <a href="#about">Our story</a>
+              <a href="#animals">Adopt</a>
+              <a href="#programmes">What we do</a>
+              <a href="#events">Events</a>
+              <a href="#volunteer">Get involved</a>
+              <a href="#top">Back to top ↑</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Paws & Purpose Rescue. All rights reserved.</p>
+          <p>Made with care in Davao City.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+
+        menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+      });
+
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuBtn.textContent = "☰";
+        });
+      });
+
+      const counters = document.querySelectorAll(".impact-number");
+      const impactSection = document.querySelector(".impact");
+      let countersStarted = false;
+
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !countersStarted) {
+              countersStarted = true;
+
+              counters.forEach((counter) => {
+                const target = Number(counter.dataset.target);
+                const duration = 1800;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                  const progress = Math.min(
+                    (currentTime - startTime) / duration,
+                    1,
+                  );
+
+                  const value = Math.floor(target * progress);
+                  counter.textContent = value.toLocaleString();
+
+                  if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                  }
+                }
+
+                requestAnimationFrame(updateCounter);
+              });
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+
+      counterObserver.observe(impactSection);
+
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const animalCards = document.querySelectorAll(".animal-card");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          filterButtons.forEach((btn) => btn.classList.remove("active"));
+          button.classList.add("active");
+
+          const selectedFilter = button.dataset.filter;
+
+          animalCards.forEach((card) => {
+            const animalType = card.dataset.type;
+
+            if (selectedFilter === "all" || selectedFilter === animalType) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll(".favorite").forEach((button) => {
+        button.addEventListener("click", () => {
+          button.classList.toggle("liked");
+
+          button.textContent = button.classList.contains("liked") ? "♥" : "♡";
+        });
+      });
+
+      document.querySelectorAll(".event-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          const extraInfo = button.nextElementSibling;
+          extraInfo.classList.toggle("show");
+
+          button.textContent = extraInfo.classList.contains("show") ? "×" : "↗";
+        });
+      });
+
+      const volunteerForm = document.getElementById("volunteerForm");
+      const successMessage = document.getElementById("successMessage");
+
+      volunteerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        successMessage.style.display = "block";
+        volunteerForm.reset();
+      });
+
+      const revealElements = document.querySelectorAll(".reveal");
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
+      });
+    </script>
+  </body>
+</html>
